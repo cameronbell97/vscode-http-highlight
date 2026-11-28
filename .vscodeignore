@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+test/**
+examples/**
+node_modules/**
+*.code-workspace

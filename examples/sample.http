@@ -1,0 +1,73 @@
+@baseUrl = https://api.example.com
+@token = {{$dotenv API_TOKEN}}
+
+### Get a user
+# @name getUser
+GET {{baseUrl}}/users/42?expand=roles&verbose=true HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Create a user
+// @prompt password Password for the new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "id": "{{$guid}}",
+  "name": "Ada",
+  "age": {{$randomInt 18 99}},
+  "manager": "{{getUser.response.body.$.id}}"
+}
+
+> {%
+  client.test("created", () => {
+    client.assert(response.status === 201);
+  });
+%}
+
+### Search with a multi-line query string
+GET {{baseUrl}}/search
+    ?q=http
+    &page=2
+
+### Login with a form body
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username=ada
+&password={{password}}
+
+### Upload a file
+POST {{baseUrl}}/upload
+Content-Type: multipart/form-data; boundary=Boundary
+
+--Boundary
+Content-Disposition: form-data; name="file"; filename="data.json"
+Content-Type: application/json
+
+< ./data.json
+--Boundary--
+
+### SOAP request
+POST {{baseUrl}}/soap
+Content-Type: text/xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<Envelope id="{{$guid}}">
+  <Body />
+</Envelope>
+
+>> ./responses/soap.xml
+
+### GraphQL
+POST {{baseUrl}}/graphql
+X-Request-Type: GraphQL
+
+query User($id: ID!) {
+  user(id: $id) { name }
+}
+
+{ "id": "42" }
+
+### Request with only a URL
+https://example.com/health

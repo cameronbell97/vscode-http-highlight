@@ -1,2 +1,9 @@
 node_modules/
 *.vsix
+*.code-workspace
+.vscode/*
+!.vscode/launch.json
+.vscode-test/
+*.log
+.DS_Store
+Thumbs.db
