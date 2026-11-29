@@ -53,5 +53,9 @@
   "devDependencies": {
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cameronbell97/vscode-http-highlight"
   }
 }
