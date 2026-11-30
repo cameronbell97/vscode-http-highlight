@@ -129,6 +129,21 @@ test('request line, query string and HTTP version', async () => {
   hasScope(l, 0, 'HTTP/1.1', 'constant.language.http-version.http');
 });
 
+test('methods are case-insensitive', async () => {
+  const l = await tokenize([
+    'get https://x/a',                     // 0
+    '###',                                 // 1
+    'Post https://x/b HTTP/1.1',           // 2
+    '###',                                 // 3
+    'webSocket wss://x/c',                 // 4
+  ].join('\n'));
+  hasScope(l, 0, 'get', 'keyword.other.method.http');
+  hasScope(l, 0, '/a', 'string.unquoted.url.http');
+  hasScope(l, 2, 'Post', 'keyword.other.method.http');
+  hasScope(l, 2, 'HTTP/1.1', 'constant.language.http-version.http');
+  hasScope(l, 4, 'webSocket', 'keyword.other.method.http');
+});
+
 test('URL-only request line', async () => {
   const l = await tokenize('https://example.com/health\nAccept: */*');
   hasScope(l, 0, 'https://example.com/health', 'string.unquoted.url.http');
