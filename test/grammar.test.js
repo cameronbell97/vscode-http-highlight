@@ -368,6 +368,42 @@ test('GraphQL body stays a block even without a GraphQL grammar installed', asyn
   hasScope(l, 4, '}', 'meta.embedded.block.graphql');
 });
 
+test('GraphQL variables after a blank line are not GraphQL', async () => {
+  const l = await tokenize([
+    'POST https://x/graphql',              // 0
+    '',                                    // 1
+    'query User($id: ID!) {',              // 2
+    '  user(id: $id) { name }',            // 3
+    '}',                                   // 4
+    '',                                    // 5
+    '{',                                   // 6
+    '  "id": "{{userId}}"',                // 7
+    '}',                                   // 8
+    '###',                                 // 9
+    'GET https://x',                       // 10
+  ].join('\n'));
+  hasScope(l, 4, '}', 'meta.embedded.block.graphql');
+  lacksScope(l, 6, '{', 'meta.embedded.block.graphql');
+  lacksScope(l, 7, 'id', 'meta.embedded.block.graphql');
+  hasScope(l, 7, 'userId', 'variable.other.readwrite.http');
+  lacksScope(l, 8, '}', 'meta.embedded.block.graphql');
+  hasScope(l, 9, '###', 'keyword.control.separator.http');
+  hasScope(l, 10, 'GET', 'keyword.other.method.http');
+});
+
+test('GraphQL variables after a blank line are JSON', needsEmbedded, async () => {
+  const l = await tokenize([
+    'POST https://x/graphql',
+    '',
+    'query { me { name } }',
+    '',
+    '{ "id": 1 }',
+  ].join('\n'));
+  hasScope(l, 4, '{', 'meta.embedded.block.json');
+  hasScope(l, 4, 'id', 'support.type.property-name.json');
+  lacksScope(l, 4, 'id', 'meta.embedded.block.graphql');
+});
+
 test('body text is not mistaken for headers or requests', async () => {
   const l = await tokenize([
     'POST https://x',

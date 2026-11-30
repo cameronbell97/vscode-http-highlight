@@ -209,7 +209,7 @@
 
     "body-graphql": {
       "begin": "^(?=\\s*(?:query|mutation|subscription|fragment)\\b)",
-      "while": "^(?!\\s*(?:###|>|<>\\s))",
+      "while": "^(?!\\s*(?:###|>|<>\\s)|\\s*$)",
       "contentName": "meta.embedded.block.graphql",
       "patterns": [{ "include": "#variable" }, { "include": "source.graphql" }]
     },
