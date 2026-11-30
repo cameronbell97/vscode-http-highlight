@@ -6,7 +6,7 @@ A VS Code extension that highlights `.http` and `.rest` files, the request-file 
 
 - Request lines. Method, URL, query parameters and `HTTP/1.1`. A bare `https://...` line also counts as a request.
 - Query strings split over several indented `?` / `&` lines.
-- Headers, until the first blank line.
+- Headers, until the first blank line. Header names can contain variables (`{{name}}: value`).
 - `###` separators. Any text after `###` shows as the request title.
 - `#` and `//` comments, plus directives such as `# @name login`, `# @prompt password` and `# @no-redirect`.
 - File variables (`@host = example.com`).
@@ -21,6 +21,8 @@ A VS Code extension that highlights `.http` and `.rest` files, the request-file 
 - JetBrains response handlers (`> {% ... %}`, `> ./handler.js`), pre-request scripts (`< {% ... %}`), output redirects (`>> ./out.json`, `>>! ./out.json`) and response references (`<> ./previous.json`). Script blocks are highlighted as JavaScript.
 
 A body always ends at the next `###` line, even if the JSON or XML above it is broken.
+
+The same highlighting applies to ```` ```http ```` and ```` ```rest ```` code blocks in Markdown files.
 
 ## Try it
 
@@ -49,3 +51,7 @@ One test compares the tokens for `examples/sample.http` with a snapshot in `test
 - The extension registers the `http` language id. REST Client registers the same id, so if both are installed one grammar wins. You only need this extension when REST Client isn't installed.
 - Requests must be separated by `###`. Without it, a second request line after a body is treated as body text.
 - A GraphQL body that starts with `{` (shorthand query) is highlighted as JSON.
+
+## Credits
+
+The Markdown code block patterns in `syntaxes/http.markdown.tmLanguage.json` are adapted from the fenced code block rules in VS Code's Markdown grammar ([microsoft/vscode-markdown-tm-grammar](https://github.com/microsoft/vscode-markdown-tm-grammar), MIT).

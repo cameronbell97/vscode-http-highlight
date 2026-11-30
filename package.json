@@ -44,6 +44,20 @@
           "meta.embedded.block.javascript": "javascript",
           "meta.embedded.block.graphql": "graphql"
         }
+      },
+      {
+        "scopeName": "markdown.http.codeblock",
+        "path": "./syntaxes/http.markdown.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.http": "http",
+          "meta.embedded.block.json": "json",
+          "meta.embedded.block.xml": "xml",
+          "meta.embedded.block.javascript": "javascript",
+          "meta.embedded.block.graphql": "graphql"
+        }
       }
     ]
   },

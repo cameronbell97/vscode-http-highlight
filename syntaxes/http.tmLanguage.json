@@ -2,7 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "HTTP",
   "scopeName": "source.http",
-  "fileTypes": ["http", "rest"],
   "patterns": [
     { "include": "#separator" },
     { "include": "#script-block" },
@@ -166,9 +165,13 @@
 
     "header": {
       "name": "meta.header.http",
-      "match": "^\\s*(\\w[\\w!#$%&'*+.^`|~-]*)\\s*(:)\\s*(.*\\S)?\\s*$",
+      "comment": "A header name is token characters and {{variables}}, starting with a word character or a variable.",
+      "match": "^\\s*((?:\\w|\\{\\{[^{}]*\\}\\})(?:[\\w!#$%&'*+.^`|~-]|\\{\\{[^{}]*\\}\\})*)\\s*(:)\\s*(.*\\S)?\\s*$",
       "captures": {
-        "1": { "name": "support.type.property-name.header.http" },
+        "1": {
+          "name": "support.type.property-name.header.http",
+          "patterns": [{ "include": "#variable" }]
+        },
         "2": { "name": "punctuation.separator.key-value.http" },
         "3": {
           "name": "string.unquoted.header-value.http",

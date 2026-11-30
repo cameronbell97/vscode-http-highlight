@@ -10,8 +10,11 @@ const root = path.join(__dirname, '..');
 // The embedded body grammars (JSON, XML, JS) ship with VS Code, not with this
 // extension. The tests load copies of them from the tm-grammars package.
 // GraphQL is left out on purpose: a GraphQL body must still work without it.
+// Markdown is the host grammar for the ```http code block injection.
 const grammarFiles = {
   'source.http': path.join(root, 'syntaxes', 'http.tmLanguage.json'),
+  'markdown.http.codeblock': path.join(root, 'syntaxes', 'http.markdown.tmLanguage.json'),
+  'text.html.markdown': require.resolve('tm-grammars/grammars/markdown.json'),
   'source.json': require.resolve('tm-grammars/grammars/json.json'),
   'text.xml': require.resolve('tm-grammars/grammars/xml.json'),
   'source.js': require.resolve('tm-grammars/grammars/javascript.json'),
@@ -35,15 +38,20 @@ async function loadGrammar() {
 
       return vsctm.parseRawGrammar(fs.readFileSync(file, 'utf8'), file);
     },
+    // Mirrors "injectTo" in package.json.
+    getInjections: (scopeName) => (scopeName === 'text.html.markdown' ? ['markdown.http.codeblock'] : undefined),
   });
 
-  return registry.loadGrammar('source.http');
+  return {
+    http: await registry.loadGrammar('source.http'),
+    markdown: await registry.loadGrammar('text.html.markdown'),
+  };
 }
 
-const grammarPromise = loadGrammar();
+const grammarsPromise = loadGrammar();
 
-async function tokenize(text) {
-  const grammar = await grammarPromise;
+async function tokenize(text, language = 'http') {
+  const grammar = (await grammarsPromise)[language];
 
   let state = vsctm.INITIAL;
 
@@ -145,6 +153,8 @@ test('long lines tokenize in linear time', async () => {
   const cases = {
     'unclosed {{ in a URL': 'GET https://x/' + '{{'.repeat(10000),
     'unclosed {{ in a header': 'GET https://x\nH: ' + '{{a'.repeat(7000),
+    'unclosed {{ in a header name': 'GET https://x\n' + '{{a'.repeat(7000) + ': v',
+    'variables in a header name with no colon': 'GET https://x\n' + 'a{{b}}'.repeat(5000),
     'spaces in a request line': `GET https://x${spaces}y`,
     'spaces in a URL-only line': `https://x${spaces}y`,
     'spaces in a separator': `### a${spaces}b`,
@@ -209,6 +219,39 @@ test('headers and multi-line query continuation', async () => {
   hasScope(l, 3, 'Authorization', 'support.type.property-name.header.http');
   hasScope(l, 3, 'Bearer', 'string.unquoted.header-value.http');
   hasScope(l, 3, 'token', 'variable.other.readwrite.http');
+});
+
+test('variables in header names', async () => {
+  const l = await tokenize([
+    'GET https://x',                       // 0
+    '{{hdr}}: v',                          // 1
+    'X-{{prefix}}-Id: {{id}}',             // 2
+    '{{a}}{{b}}:v',                        // 3
+    '###',                                 // 4
+    'POST https://x',                      // 5
+    '',                                    // 6
+    '--B',                                 // 7
+    '{{hdr}}: v',                          // 8
+  ].join('\n'));
+  hasScope(l, 1, '{{', 'support.type.property-name.header.http');
+  hasScope(l, 1, '{{', 'punctuation.definition.template-expression.begin.http');
+  hasScope(l, 1, 'hdr', 'variable.other.readwrite.http');
+  hasScope(l, 1, 'hdr', 'support.type.property-name.header.http');
+  hasScope(l, 1, ':', 'punctuation.separator.key-value.http');
+  hasScope(l, 1, 'v', 'string.unquoted.header-value.http');
+  hasScope(l, 2, 'X-', 'support.type.property-name.header.http');
+  hasScope(l, 2, 'prefix', 'variable.other.readwrite.http');
+  hasScope(l, 2, '-Id', 'support.type.property-name.header.http');
+  hasScope(l, 2, 'id', 'string.unquoted.header-value.http');
+  hasScope(l, 3, 'a', 'variable.other.readwrite.http');
+  hasScope(l, 3, 'b', 'support.type.property-name.header.http');
+  hasScope(l, 3, 'v', 'string.unquoted.header-value.http');
+  hasScope(l, 8, 'hdr', 'support.type.property-name.header.http');
+
+  // An unclosed {{, or a name starting with a non-word character, is not a header name
+  const n = await tokenize(['GET https://x', '{{a: v', '-{{a}}: v'].join('\n'));
+  lacksScope(n, 1, '{{a', 'support.type.property-name.header.http');
+  lacksScope(n, 2, 'a', 'support.type.property-name.header.http');
 });
 
 test('system variables with arguments', async () => {
@@ -448,6 +491,49 @@ test('body text is not mistaken for headers or requests', async () => {
   ].join('\n'));
   lacksScope(l, 2, 'GET', 'keyword.other.method.http');
   lacksScope(l, 2, 'GET', 'support.type.property-name.header.http');
+});
+
+test('```http and ```rest code blocks in Markdown', async () => {
+  const l = await tokenize([
+    '# Title',                             // 0
+    '',                                    // 1
+    '```http',                             // 2
+    'POST https://x/{{id}}',               // 3
+    'Content-Type: application/json',      // 4
+    '',                                    // 5
+    '{ "a": 1',                            // 6
+    '```',                                 // 7
+    '',                                    // 8
+    'GET https://x after the block',       // 9
+    '',                                    // 10
+    '~~~ REST title="x"',                  // 11
+    '> {%',                                // 12
+    '  client.log(1);',                    // 13
+    '~~~',                                 // 14
+    'text',                                // 15
+  ].join('\n'), 'markdown');
+  hasScope(l, 2, 'http', 'fenced_code.block.language.markdown');
+  hasScope(l, 3, 'POST', 'keyword.other.method.http');
+  hasScope(l, 3, 'POST', 'meta.embedded.block.http');
+  hasScope(l, 3, 'id', 'variable.other.readwrite.http');
+  hasScope(l, 4, 'Content-Type', 'support.type.property-name.header.http');
+  hasScope(l, 6, 'a', 'support.type.property-name.json');
+  // The closing fence ends the block, even inside an unclosed JSON body ...
+  hasScope(l, 7, '```', 'punctuation.definition.markdown');
+  lacksScope(l, 7, '```', 'meta.embedded.block.http');
+  lacksScope(l, 9, 'GET', 'keyword.other.method.http');
+  hasScope(l, 11, 'REST', 'fenced_code.block.language.markdown');
+  hasScope(l, 12, '{%', 'punctuation.section.embedded.begin.http');
+  hasScope(l, 13, 'client', 'meta.embedded.block.javascript');
+  // ... or an unclosed script
+  lacksScope(l, 14, '~~~', 'meta.script.http');
+  lacksScope(l, 15, 'text', 'meta.embedded.block.http');
+});
+
+test('other Markdown code blocks are not HTTP', async () => {
+  const l = await tokenize(['```httpx', 'GET https://x', '```', '```', 'GET https://x', '```'].join('\n'), 'markdown');
+  lacksScope(l, 1, 'GET', 'keyword.other.method.http');
+  lacksScope(l, 4, 'GET', 'keyword.other.method.http');
 });
 
 // Renders tokens like vscode-tmgrammar-snap: each source line after a `>`,
