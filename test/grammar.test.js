@@ -256,6 +256,45 @@ test('unclosed pre-request script stops at ### even with open JS constructs', ne
   lacksScope(l, 3, 'GET', 'meta.script.http');
 });
 
+test('%} that does not close the script keeps the ### protection', needsEmbedded, async () => {
+  const strings = ['"%}"', "'%}'", '`%}`', '"a\\"%}"'];
+
+  for (const s of strings) {
+    // On a later line, and on the {% line itself
+    for (const lines of [['< {%', `  const s = ${s};`], [`< {% const s = ${s};`]]) {
+      const l = await tokenize([...lines, '  if (x) {', '###', 'GET https://x/next'].join('\n'));
+      const sep = lines.length + 1;
+      hasScope(l, lines.length - 1, '%}', 'meta.embedded.block.javascript');
+      lacksScope(l, lines.length - 1, '%}', 'punctuation.section.embedded.end.http');
+      hasScope(l, sep, '###', 'keyword.control.separator.http');
+      lacksScope(l, sep, '###', 'meta.script.http');
+      hasScope(l, sep + 1, 'GET', 'keyword.other.method.http');
+      lacksScope(l, sep + 1, 'GET', 'meta.script.http');
+    }
+  }
+
+  // %} in a // comment or regex literal stops the wrapper for that line only;
+  // it starts again on the next line
+  for (const code of ['foo(); // see %}', 'const r = /%}/;']) {
+    for (const lines of [['< {%', `  ${code}`], [`< {% ${code}`]]) {
+      const l = await tokenize([...lines, '  if (x) {', '###', 'GET https://x/next'].join('\n'));
+      const sep = lines.length + 1;
+      hasScope(l, sep - 1, 'if', 'keyword.control.conditional.js');
+      hasScope(l, sep, '###', 'keyword.control.separator.http');
+      lacksScope(l, sep, '###', 'meta.script.http');
+      lacksScope(l, sep + 1, 'GET', 'meta.script.http');
+    }
+  }
+
+  // A real %} after a string containing %} still closes the script
+  const l = await tokenize(['< {%', '  const s = "%}"; %}', 'GET https://x/next'].join('\n'));
+  hasScope(l, 1, '"', 'string.quoted.double.js');
+  hasScope(l, 1, ';', 'meta.embedded.block.javascript');
+  assert.deepEqual(l[1].at(-1), { text: '%}', scopes: ['source.http', 'meta.script.http', 'punctuation.section.embedded.end.http'] });
+  hasScope(l, 2, 'GET', 'keyword.other.method.http');
+  lacksScope(l, 2, 'GET', 'meta.script.http');
+});
+
 test('closed scripts: one-liner, and code before %} on the last line', needsEmbedded, async () => {
   const l = await tokenize([
     'GET https://x',                          // 0
