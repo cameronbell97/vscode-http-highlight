@@ -275,12 +275,18 @@
       "contentName": "meta.embedded.block.javascript",
       "patterns": [
         {
-          "comment": "Multi-line script body. A while rule is checked at the start of each line before any open nested rule, so a ### line or the %} line ends the JS even if it left a {, string or comment open. A %} inside a complete '…', \"…\" or `…` string on the line doesn't count; a lone quote does, so an unterminated string can't hide the real %}. The outer (?>…) stops backtracking, and skipping \\. outside strings keeps it linear (a failed string scan can't be followed by another of the same quote). If a %} the scan can't see past (in a // comment or a /regex/) stops this rule without closing the script, ^ starts it again on the next line.",
-          "begin": "(?:\\G|^)(?!(?>(?:[^\"'`%\\\\]|%(?!\\})|\\\\.?|\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`|[\"'`])*)%\\})",
-          "while": "^(?!\\s*###|(?>(?:[^\"'`%\\\\]|%(?!\\})|\\\\.?|\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`|[\"'`])*)%\\})",
+          "comment": "Lines before the one with %}. A script can't contain %} or ###, so the first %} anywhere (even in a JS string or comment) ends it. A while rule is checked at the start of each line before any open nested rule, so the %} line or a ### line ends the JS even if it left a {, string or comment open.",
+          "begin": "\\G(?!.*%\\})",
+          "while": "^(?!\\s*###|.*%\\})",
           "patterns": [{ "include": "source.js" }]
         },
-        { "include": "source.js" }
+        {
+          "comment": "The JS before the first %} on the closing line. A capture is tokenized on its own, so a string or comment it opens can't run past the %}.",
+          "match": "(.+?)(?=%\\})",
+          "captures": {
+            "1": { "patterns": [{ "include": "source.js" }] }
+          }
+        }
       ]
     },
 
