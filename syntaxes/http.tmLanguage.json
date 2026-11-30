@@ -273,7 +273,15 @@
         "0": { "name": "punctuation.section.embedded.end.http" }
       },
       "contentName": "meta.embedded.block.javascript",
-      "patterns": [{ "include": "source.js" }]
+      "patterns": [
+        {
+          "comment": "Multi-line script body. A while rule is checked at the start of each line before any open nested rule, so a ### line or the %} line ends the JS even if it left a {, string or comment open.",
+          "begin": "\\G(?!.*%\\})",
+          "while": "^(?!\\s*###|.*%\\})",
+          "patterns": [{ "include": "source.js" }]
+        },
+        { "include": "source.js" }
+      ]
     },
 
     "response-directives": {

@@ -240,6 +240,43 @@ test('unclosed pre-request script stops at ###', async () => {
   lacksScope(l, 3, 'GET', 'meta.script.http');
 });
 
+test('unclosed pre-request script stops at ### even with open JS constructs', needsEmbedded, async () => {
+  for (const body of ['  if (x) {', '  const s = `abc', '  /* open comment']) {
+    const l = await tokenize(['< {%', body, '###', 'GET https://x/next'].join('\n'));
+    hasScope(l, 2, '###', 'keyword.control.separator.http');
+    lacksScope(l, 2, '###', 'meta.script.http');
+    hasScope(l, 3, 'GET', 'keyword.other.method.http');
+    lacksScope(l, 3, 'GET', 'meta.script.http');
+  }
+
+  // Code on the same line as {%
+  const l = await tokenize(['< {% if (x) {', '  y();', '###', 'GET https://x/next'].join('\n'));
+  hasScope(l, 0, 'if', 'keyword.control.conditional.js');
+  hasScope(l, 2, '###', 'keyword.control.separator.http');
+  lacksScope(l, 3, 'GET', 'meta.script.http');
+});
+
+test('closed scripts: one-liner, and code before %} on the last line', needsEmbedded, async () => {
+  const l = await tokenize([
+    'GET https://x',                          // 0
+    '',                                       // 1
+    '> {% client.log("one"); %}',             // 2
+    '> {%',                                   // 3
+    '  if (ok) {',                            // 4
+    '    client.log("two");',                 // 5
+    '  } %}',                                 // 6
+    '>> ./out.json',                          // 7
+  ].join('\n'));
+  hasScope(l, 2, 'client', 'meta.embedded.block.javascript');
+  hasScope(l, 2, '%}', 'punctuation.section.embedded.end.http');
+  hasScope(l, 4, 'if', 'keyword.control.conditional.js');
+  hasScope(l, 5, 'client', 'meta.embedded.block.javascript');
+  hasScope(l, 6, '}', 'meta.embedded.block.javascript');
+  hasScope(l, 6, '%}', 'punctuation.section.embedded.end.http');
+  hasScope(l, 7, '>>', 'keyword.operator.redirect.http');
+  lacksScope(l, 7, '>>', 'meta.script.http');
+});
+
 test('XML body vs. file reference', needsEmbedded, async () => {
   const l = await tokenize([
     'POST https://x',
