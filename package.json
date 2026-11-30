@@ -48,7 +48,8 @@
     ]
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "test:update-snapshots": "node --test --test-update-snapshots test/"
   },
   "devDependencies": {
     "tm-grammars": "^1.32.22",

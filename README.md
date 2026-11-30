@@ -42,6 +42,8 @@ npm test
 
 The tests run the grammar through `vscode-textmate`, the tokenizer VS Code uses, and check scopes on known inputs. The JSON, XML and JavaScript body tests load those grammars from the [`tm-grammars`](https://www.npmjs.com/package/tm-grammars) package, so they don't need VS Code installed.
 
+One test compares the tokens for `examples/sample.http` with a snapshot in `test/grammar.test.js.snapshot`. If you change the grammar or the sample on purpose, check the new output and update the snapshot with `npm run test:update-snapshots`. This needs Node 22.13 or later.
+
 ## Known limits
 
 - The extension registers the `http` language id. REST Client registers the same id, so if both are installed one grammar wins. You only need this extension when REST Client isn't installed.

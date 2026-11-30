@@ -1,0 +1,325 @@
+exports[`sample file snapshot 1`] = `
+>@baseUrl = https://api.example.com
+ ^ meta.variable.definition.http punctuation.definition.variable.http
+  ^^^^^^^ meta.variable.definition.http variable.other.definition.http
+          ^ meta.variable.definition.http keyword.operator.assignment.http
+            ^^^^^^^^^^^^^^^^^^^^^^^ meta.variable.definition.http string.unquoted.variable-value.http
+>@token = {{$dotenv API_TOKEN}}
+ ^ meta.variable.definition.http punctuation.definition.variable.http
+  ^^^^^ meta.variable.definition.http variable.other.definition.http
+        ^ meta.variable.definition.http keyword.operator.assignment.http
+          ^^ meta.variable.definition.http string.unquoted.variable-value.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+            ^^^^^^^ meta.variable.definition.http string.unquoted.variable-value.http meta.template.expression.http variable.language.system.http
+                    ^^^^^^^^^ meta.variable.definition.http string.unquoted.variable-value.http meta.template.expression.http variable.other.readwrite.http
+                             ^^ meta.variable.definition.http string.unquoted.variable-value.http meta.template.expression.http punctuation.definition.template-expression.end.http
+>
+>### Get a user
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+># @name getUser
+ ^ meta.directive.name.http comment.line.http punctuation.definition.comment.http
+   ^^^^^ meta.directive.name.http keyword.other.directive.http
+         ^^^^^^^ meta.directive.name.http entity.name.function.request.http
+>GET {{baseUrl}}/users/42?expand=roles&verbose=true HTTP/1.1
+ ^^^ meta.request.http keyword.other.method.http
+     ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+       ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+              ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                ^^^^^^^^^ meta.request.http string.unquoted.url.http
+                         ^ meta.request.http string.unquoted.url.http punctuation.separator.query.begin.http
+                          ^^^^^^ meta.request.http string.unquoted.url.http entity.other.attribute-name.query.http
+                                ^ meta.request.http string.unquoted.url.http keyword.operator.assignment.http
+                                 ^^^^^ meta.request.http string.unquoted.url.http
+                                      ^ meta.request.http string.unquoted.url.http punctuation.separator.query.parameter.http
+                                       ^^^^^^^ meta.request.http string.unquoted.url.http entity.other.attribute-name.query.http
+                                              ^ meta.request.http string.unquoted.url.http keyword.operator.assignment.http
+                                               ^^^^ meta.request.http string.unquoted.url.http
+                                                    ^^^^^^^^ meta.request.http constant.language.http-version.http
+>Accept: application/json
+ ^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+       ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+         ^^^^^^^^^^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>Authorization: Bearer {{token}}
+ ^^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+              ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+                ^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+                       ^^ meta.request.http meta.header.http string.unquoted.header-value.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+                         ^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http meta.template.expression.http variable.other.readwrite.http
+                              ^^ meta.request.http meta.header.http string.unquoted.header-value.http meta.template.expression.http punctuation.definition.template-expression.end.http
+>
+>### Create a user
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>// @prompt password Password for the new user
+ ^^ meta.directive.prompt.http comment.line.http punctuation.definition.comment.http
+    ^^^^^^^ meta.directive.prompt.http keyword.other.directive.http
+            ^^^^^^^^ meta.directive.prompt.http variable.other.readwrite.http
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.directive.prompt.http comment.line.http
+>POST {{baseUrl}}/users
+ ^^^^ meta.request.http keyword.other.method.http
+      ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+        ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+               ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                 ^^^^^^ meta.request.http string.unquoted.url.http
+>Content-Type: application/json
+ ^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+             ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+               ^^^^^^^^^^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>
+>{
+ ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json punctuation.definition.dictionary.begin.json
+>  "id": "{{$guid}}",
+   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.begin.json
+    ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json
+      ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.end.json
+       ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.key-value.json
+         ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.begin.json
+          ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.definition.template-expression.begin.http
+            ^^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http variable.language.system.http
+                 ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.definition.template-expression.end.http
+                   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.end.json
+                    ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.pair.json
+>  "name": "Ada",
+   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.begin.json
+    ^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json
+        ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.end.json
+         ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.key-value.json
+           ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.begin.json
+            ^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json
+               ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.end.json
+                ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.pair.json
+>  "age": {{$randomInt 18 99}},
+   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.begin.json
+    ^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json
+       ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.end.json
+        ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.key-value.json
+          ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.template.expression.http punctuation.definition.template-expression.begin.http
+            ^^^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.template.expression.http variable.language.system.http
+                       ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.template.expression.http constant.numeric.http
+                          ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.template.expression.http constant.numeric.http
+                            ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.template.expression.http punctuation.definition.template-expression.end.http
+                              ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.pair.json
+>  "manager": "{{getUser.response.body.$.id}}"
+   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.begin.json
+    ^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json
+           ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.end.json
+            ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.key-value.json
+              ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.begin.json
+               ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.definition.template-expression.begin.http
+                 ^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http variable.other.readwrite.http
+                        ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.accessor.http
+                         ^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http variable.other.readwrite.http
+                                 ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.accessor.http
+                                  ^^^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http variable.other.readwrite.http
+                                      ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.accessor.http
+                                       ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http
+                                        ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.accessor.http
+                                         ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http variable.other.readwrite.http
+                                           ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json meta.template.expression.http punctuation.definition.template-expression.end.http
+                                             ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.end.json
+>}
+ ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json punctuation.definition.dictionary.end.json
+>
+>> {%
+ ^ meta.request.http meta.request.body.http meta.script.http keyword.operator.script.http
+   ^^ meta.request.http meta.request.body.http meta.script.http punctuation.section.embedded.begin.http
+>  client.test("created", () => {
+   ^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.function-call.js variable.other.object.js
+         ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.function-call.js punctuation.accessor.js
+          ^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.function-call.js entity.name.function.js
+              ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.brace.round.js
+               ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript string.quoted.double.js punctuation.definition.string.begin.js
+                ^^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript string.quoted.double.js
+                       ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript string.quoted.double.js punctuation.definition.string.end.js
+                        ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript punctuation.separator.comma.js
+                          ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.parameters.js punctuation.definition.parameters.begin.js
+                           ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.parameters.js punctuation.definition.parameters.end.js
+                             ^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js storage.type.function.arrow.js
+                                ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js punctuation.definition.block.js
+>    client.assert(response.status === 201);
+     ^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js meta.function-call.js variable.other.object.js
+           ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js meta.function-call.js punctuation.accessor.js
+            ^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js meta.function-call.js entity.name.function.js
+                  ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js meta.brace.round.js
+                   ^^^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js variable.other.object.js
+                           ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js punctuation.accessor.js
+                            ^^^^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js variable.other.property.js
+                                   ^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js keyword.operator.comparison.js
+                                       ^^^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js constant.numeric.decimal.js
+                                          ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js meta.brace.round.js
+                                           ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js punctuation.terminator.statement.js
+>  });
+   ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.arrow.js meta.block.js punctuation.definition.block.js
+    ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript meta.brace.round.js
+     ^ meta.request.http meta.request.body.http meta.script.http meta.embedded.block.javascript punctuation.terminator.statement.js
+>%}
+ ^^ meta.request.http meta.request.body.http meta.script.http punctuation.section.embedded.end.http
+>
+>### Search with a multi-line query string
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>GET {{baseUrl}}/search
+ ^^^ meta.request.http keyword.other.method.http
+     ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+       ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+              ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                ^^^^^^^ meta.request.http string.unquoted.url.http
+>    ?q=http
+     ^ meta.request.http meta.query.continuation.http punctuation.separator.query.parameter.http
+      ^ meta.request.http meta.query.continuation.http entity.other.attribute-name.query.http
+       ^ meta.request.http meta.query.continuation.http keyword.operator.assignment.http
+        ^^^^ meta.request.http meta.query.continuation.http string.unquoted.url.http
+>    &page=2
+     ^ meta.request.http meta.query.continuation.http punctuation.separator.query.parameter.http
+      ^^^^ meta.request.http meta.query.continuation.http entity.other.attribute-name.query.http
+          ^ meta.request.http meta.query.continuation.http keyword.operator.assignment.http
+           ^ meta.request.http meta.query.continuation.http string.unquoted.url.http
+>
+>### Login with a form body
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>POST {{baseUrl}}/login
+ ^^^^ meta.request.http keyword.other.method.http
+      ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+        ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+               ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                 ^^^^^^ meta.request.http string.unquoted.url.http
+>Content-Type: application/x-www-form-urlencoded
+ ^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+             ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>
+>username=ada
+ ^^^^^^^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http entity.other.attribute-name.form.http
+         ^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http keyword.operator.assignment.http
+          ^^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http
+>&password={{password}}
+ ^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http punctuation.separator.parameter.http
+  ^^^^^^^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http entity.other.attribute-name.form.http
+          ^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http keyword.operator.assignment.http
+           ^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+             ^^^^^^^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http meta.template.expression.http variable.other.readwrite.http
+                     ^^ meta.request.http meta.request.body.http meta.body.form-urlencoded.http meta.template.expression.http punctuation.definition.template-expression.end.http
+>
+>### Upload a file
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>POST {{baseUrl}}/upload
+ ^^^^ meta.request.http keyword.other.method.http
+      ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+        ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+               ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                 ^^^^^^^ meta.request.http string.unquoted.url.http
+>Content-Type: multipart/form-data; boundary=Boundary
+ ^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+             ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>
+>--Boundary
+ ^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http keyword.other.boundary.multipart.http
+>Content-Disposition: form-data; name="file"; filename="data.json"
+ ^^^^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http support.type.property-name.header.http
+                    ^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http punctuation.separator.key-value.http
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http string.unquoted.header-value.http
+>Content-Type: application/json
+ ^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http support.type.property-name.header.http
+             ^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http punctuation.separator.key-value.http
+               ^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http meta.header.http string.unquoted.header-value.http
+>
+>< ./data.json
+ ^ meta.request.http meta.request.body.http meta.body.multipart.http meta.file-reference.http keyword.operator.file-reference.http
+   ^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http meta.file-reference.http string.unquoted.file-path.http
+>--Boundary--
+ ^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.body.multipart.http keyword.other.boundary.multipart.http
+>
+>### SOAP request
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>POST {{baseUrl}}/soap
+ ^^^^ meta.request.http keyword.other.method.http
+      ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+        ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+               ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                 ^^^^^ meta.request.http string.unquoted.url.http
+>Content-Type: text/xml
+ ^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+             ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+               ^^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>
+><?xml version="1.0" encoding="utf-8"?>
+ ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml punctuation.definition.tag.xml
+   ^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml entity.name.tag.xml
+      ^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml entity.other.attribute-name.xml
+              ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml
+               ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+                ^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml
+                   ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml punctuation.definition.string.end.xml
+                    ^^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml entity.other.attribute-name.xml
+                             ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml
+                              ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+                               ^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml
+                                    ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml string.quoted.double.xml punctuation.definition.string.end.xml
+                                     ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.preprocessor.xml punctuation.definition.tag.xml
+><Envelope id="{{$guid}}">
+ ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+  ^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml entity.name.tag.localname.xml
+           ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml entity.other.attribute-name.localname.xml
+             ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml
+              ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+               ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml string.quoted.double.xml meta.template.expression.http punctuation.definition.template-expression.begin.http
+                 ^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml string.quoted.double.xml meta.template.expression.http variable.language.system.http
+                      ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml string.quoted.double.xml meta.template.expression.http punctuation.definition.template-expression.end.http
+                        ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+                         ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+>  <Body />
+   ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+    ^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml entity.name.tag.localname.xml
+         ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+></Envelope>
+ ^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+   ^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml entity.name.tag.localname.xml
+           ^ meta.request.http meta.request.body.http meta.embedded.block.xml meta.tag.xml punctuation.definition.tag.xml
+>
+>>> ./responses/soap.xml
+ ^^ meta.request.http meta.request.body.http meta.response-redirect.http keyword.operator.redirect.http
+    ^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.response-redirect.http string.unquoted.file-path.http
+>
+>### GraphQL
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>POST {{baseUrl}}/graphql
+ ^^^^ meta.request.http keyword.other.method.http
+      ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.begin.http
+        ^^^^^^^ meta.request.http string.unquoted.url.http meta.template.expression.http variable.other.readwrite.http
+               ^^ meta.request.http string.unquoted.url.http meta.template.expression.http punctuation.definition.template-expression.end.http
+                 ^^^^^^^^ meta.request.http string.unquoted.url.http
+>X-Request-Type: GraphQL
+ ^^^^^^^^^^^^^^ meta.request.http meta.header.http support.type.property-name.header.http
+               ^ meta.request.http meta.header.http punctuation.separator.key-value.http
+                 ^^^^^^^ meta.request.http meta.header.http string.unquoted.header-value.http
+>
+>query User($id: ID!) {
+ ^^^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.graphql
+>  user(id: $id) { name }
+ ^^^^^^^^^^^^^^^^^^^^^^^^ meta.request.http meta.request.body.http meta.embedded.block.graphql
+>}
+ ^ meta.request.http meta.request.body.http meta.embedded.block.graphql
+>
+>{ "id": "42" }
+ ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json punctuation.definition.dictionary.begin.json
+   ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.begin.json
+    ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json
+      ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json string.json support.type.property-name.json punctuation.support.type.property-name.end.json
+       ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json punctuation.separator.dictionary.key-value.json
+         ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.begin.json
+          ^^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json
+            ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json meta.structure.dictionary.value.json string.quoted.double.json punctuation.definition.string.end.json
+              ^ meta.request.http meta.request.body.http meta.embedded.block.json meta.structure.dictionary.json punctuation.definition.dictionary.end.json
+>
+>### Request with only a URL
+ ^^^ meta.separator.request.http keyword.control.separator.http
+     ^^^^^^^^^^^^^^^^^^^^^^^ meta.separator.request.http markup.heading.http entity.name.section.http
+>https://example.com/health
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.request.http string.unquoted.url.http
+>
+`;

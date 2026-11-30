@@ -50,7 +50,7 @@ async function tokenize(text) {
   return text.split('\n').map((line) => {
     const result = grammar.tokenizeLine(line, state);
     state = result.ruleStack;
-    
+
     return result.tokens.map((t) => ({
       text: line.slice(t.startIndex, t.endIndex),
       scopes: t.scopes,
@@ -450,8 +450,34 @@ test('body text is not mistaken for headers or requests', async () => {
   lacksScope(l, 2, 'GET', 'support.type.property-name.header.http');
 });
 
-test('sample file tokenizes without errors', async () => {
+// Renders tokens like vscode-tmgrammar-snap: each source line after a `>`,
+// then one `^^^ scopes` line per token under the characters it covers.
+// Whitespace-only tokens and the root `source.http` scope are left out.
+function renderTokens(source, lines) {
+  const out = [];
+
+  source.split('\n').forEach((line, i) => {
+    out.push('>' + line);
+
+    // Tokens cover the line in order, so a running offset gives each one's column.
+    let start = 0;
+
+    for (const t of lines[i]) {
+      if (t.text.trim() !== '')
+        out.push(' '.repeat(start + 1) + '^'.repeat(t.text.length) + ' ' + t.scopes.slice(1).join(' '));
+
+      start += t.text.length;
+    }
+  });
+
+  return out.join('\n');
+}
+
+// Any change to how the sample file is highlighted fails this test.
+// After an intended change, update test/grammar.test.js.snapshot with:
+//   npm run test:update-snapshots
+test('sample file snapshot', async (t) => {
   const text = fs.readFileSync(path.join(root, 'examples', 'sample.http'), 'utf8').replace(/\r\n/g, '\n');
   const lines = await tokenize(text);
-  assert.ok(lines.length > 50);
+  t.assert.snapshot(renderTokens(text, lines), { serializers: [(s) => s] });
 });
