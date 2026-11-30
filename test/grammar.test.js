@@ -7,52 +7,15 @@ const oniguruma = require('vscode-oniguruma');
 
 const root = path.join(__dirname, '..');
 
-// Embedded body grammars (JSON, XML, JS) ship with VS Code, not with this
-// extension. Load them from a local VS Code install when one can be found.
-function findBuiltinExtensionsDir() {
-  const override = process.env.VSCODE_EXTENSIONS_DIR;
-
-  if (override)
-    return fs.existsSync(path.join(override, 'json', 'syntaxes')) ? override : null;
-
-  const installs = [
-    path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Microsoft VS Code'),
-    'C:\\Program Files\\Microsoft VS Code',
-    '/usr/share/code',
-    '/Applications/Visual Studio Code.app/Contents/Resources/app',
-  ];
-
-  for (const install of installs) {
-    const candidates = [path.join(install, 'resources', 'app', 'extensions'), path.join(install, 'extensions')];
-
-    if (fs.existsSync(install)) {
-      for (const entry of fs.readdirSync(install)) {
-        candidates.push(path.join(install, entry, 'resources', 'app', 'extensions'));
-      }
-    }
-
-    const found = candidates.find((dir) => fs.existsSync(path.join(dir, 'json', 'syntaxes')));
-
-    if (found)
-      return found;
-  }
-
-  return null;
-}
-
-const builtinDir = findBuiltinExtensionsDir();
+// The embedded body grammars (JSON, XML, JS) ship with VS Code, not with this
+// extension. The tests load copies of them from the tm-grammars package.
+// GraphQL is left out on purpose: a GraphQL body must still work without it.
 const grammarFiles = {
   'source.http': path.join(root, 'syntaxes', 'http.tmLanguage.json'),
+  'source.json': require.resolve('tm-grammars/grammars/json.json'),
+  'text.xml': require.resolve('tm-grammars/grammars/xml.json'),
+  'source.js': require.resolve('tm-grammars/grammars/javascript.json'),
 };
-
-if (builtinDir) {
-  grammarFiles['source.json'] = path.join(builtinDir, 'json', 'syntaxes', 'JSON.tmLanguage.json');
-  grammarFiles['text.xml'] = path.join(builtinDir, 'xml', 'syntaxes', 'xml.tmLanguage.json');
-  grammarFiles['source.js'] = path.join(builtinDir, 'javascript', 'syntaxes', 'JavaScript.tmLanguage.json');
-}
-
-const hasEmbedded = Boolean(builtinDir);
-const needsEmbedded = { skip: !hasEmbedded && 'VS Code built-in grammars not found' };
 
 async function loadGrammar() {
   const wasm = fs.readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm'));
@@ -256,7 +219,7 @@ test('system variables with arguments', async () => {
   lacksScope(l, 0, 'id', 'variable.language.system.http');
 });
 
-test('JSON body is embedded, keeps variables, and stops at ###', needsEmbedded, async () => {
+test('JSON body is embedded, keeps variables, and stops at ###', async () => {
   const l = await tokenize([
     'POST https://x/users',             // 0
     'Content-Type: application/json',   // 1
@@ -278,7 +241,7 @@ test('JSON body is embedded, keeps variables, and stops at ###', needsEmbedded, 
   hasScope(l, 4, 'id', 'support.type.property-name.json');
 });
 
-test('response handler script and redirect after a body', needsEmbedded, async () => {
+test('response handler script and redirect after a body', async () => {
   const l = await tokenize([
     'POST https://x',             // 0
     '',                           // 1
@@ -313,7 +276,7 @@ test('unclosed pre-request script stops at ###', async () => {
   lacksScope(l, 3, 'GET', 'meta.script.http');
 });
 
-test('unclosed pre-request script stops at ### even with open JS constructs', needsEmbedded, async () => {
+test('unclosed pre-request script stops at ### even with open JS constructs', async () => {
   for (const body of ['  if (x) {', '  const s = `abc', '  /* open comment']) {
     const l = await tokenize(['< {%', body, '###', 'GET https://x/next'].join('\n'));
     hasScope(l, 2, '###', 'keyword.control.separator.http');
@@ -329,7 +292,7 @@ test('unclosed pre-request script stops at ### even with open JS constructs', ne
   lacksScope(l, 3, 'GET', 'meta.script.http');
 });
 
-test('the first %} ends the script, even inside a JS string or comment', needsEmbedded, async () => {
+test('the first %} ends the script, even inside a JS string or comment', async () => {
   const cases = ['const s = "%}', "const s = '%}", 'const s = `%}', 'foo(); // see %}', '/* %}', 'const r = /%}'];
 
   for (const code of cases) {
@@ -362,7 +325,7 @@ test('the first %} ends the script, even inside a JS string or comment', needsEm
   }
 });
 
-test('closed scripts: one-liner, and code before %} on the last line', needsEmbedded, async () => {
+test('closed scripts: one-liner, and code before %} on the last line', async () => {
   const l = await tokenize([
     'GET https://x',                          // 0
     '',                                       // 1
@@ -383,7 +346,7 @@ test('closed scripts: one-liner, and code before %} on the last line', needsEmbe
   lacksScope(l, 7, '>>', 'meta.script.http');
 });
 
-test('XML body vs. file reference', needsEmbedded, async () => {
+test('XML body vs. file reference', async () => {
   const l = await tokenize([
     'POST https://x',
     '',
@@ -464,7 +427,7 @@ test('GraphQL variables after a blank line are not GraphQL', async () => {
   hasScope(l, 10, 'GET', 'keyword.other.method.http');
 });
 
-test('GraphQL variables after a blank line are JSON', needsEmbedded, async () => {
+test('GraphQL variables after a blank line are JSON', async () => {
   const l = await tokenize([
     'POST https://x/graphql',
     '',

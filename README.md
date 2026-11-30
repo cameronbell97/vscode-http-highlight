@@ -40,7 +40,7 @@ npm install
 npm test
 ```
 
-The tests run the grammar through `vscode-textmate`, the tokenizer VS Code uses, and check scopes on known inputs. The JSON, XML and JavaScript body tests need the built-in grammars from a local VS Code install. Set `VSCODE_EXTENSIONS_DIR` to point at a different `resources/app/extensions` folder. If no install is found, those tests are skipped.
+The tests run the grammar through `vscode-textmate`, the tokenizer VS Code uses, and check scopes on known inputs. The JSON, XML and JavaScript body tests load those grammars from the [`tm-grammars`](https://www.npmjs.com/package/tm-grammars) package, so they don't need VS Code installed.
 
 ## Known limits
 
