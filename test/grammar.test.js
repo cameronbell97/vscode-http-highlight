@@ -225,6 +225,21 @@ test('response handler script and redirect after a body', needsEmbedded, async (
   hasScope(l, 7, './out.json', 'string.unquoted.file-path.http');
 });
 
+test('unclosed pre-request script stops at ###', async () => {
+  const l = await tokenize([
+    '< {%',                       // 0
+    '  request.variables.set("a", 1);', // 1
+    '###',                        // 2
+    'GET https://x/next',         // 3
+  ].join('\n'));
+  hasScope(l, 0, '{%', 'punctuation.section.embedded.begin.http');
+  hasScope(l, 1, 'request', 'meta.script.http');
+  hasScope(l, 2, '###', 'keyword.control.separator.http');
+  lacksScope(l, 2, '###', 'meta.script.http');
+  hasScope(l, 3, 'GET', 'keyword.other.method.http');
+  lacksScope(l, 3, 'GET', 'meta.script.http');
+});
+
 test('XML body vs. file reference', needsEmbedded, async () => {
   const l = await tokenize([
     'POST https://x',

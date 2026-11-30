@@ -268,7 +268,7 @@
         "1": { "name": "keyword.operator.script.http" },
         "2": { "name": "punctuation.section.embedded.begin.http" }
       },
-      "end": "%\\}",
+      "end": "%\\}|^(?=\\s*###)",
       "endCaptures": {
         "0": { "name": "punctuation.section.embedded.end.http" }
       },
