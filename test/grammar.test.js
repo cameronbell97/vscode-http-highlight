@@ -144,6 +144,64 @@ test('methods are case-insensitive', async () => {
   hasScope(l, 4, 'webSocket', 'keyword.other.method.http');
 });
 
+test('QUERY method', async () => {
+  const l = await tokenize([
+    'QUERY https://x/search HTTP/1.1',     // 0
+    'Content-Type: application/json',      // 1
+    '###',                                 // 2
+    'query https://x/b',                   // 3
+  ].join('\n'));
+  hasScope(l, 0, 'QUERY', 'keyword.other.method.http');
+  hasScope(l, 0, '/search', 'string.unquoted.url.http');
+  hasScope(l, 0, 'HTTP/1.1', 'constant.language.http-version.http');
+  hasScope(l, 1, 'Content-Type', 'support.type.property-name.header.http');
+  hasScope(l, 3, 'query', 'keyword.other.method.http');
+});
+
+test('{{ needs a matching }} with no braces in between', async () => {
+  const l = await tokenize('GET https://x/{{a}b}}/{{ok}}');
+  lacksScope(l, 0, 'a}b', 'meta.template.expression.http');
+  hasScope(l, 0, 'ok', 'variable.other.readwrite.http');
+});
+
+test('runs of spaces stay in the captures they belong to', async () => {
+  const l = await tokenize([
+    'GET https://x/a   b   HTTP/1.1   ',   // 0
+    'H:   a   b   ',                       // 1
+    '###   title   x   ',                  // 2
+  ].join('\n'));
+  hasScope(l, 0, 'https://x/a   b', 'string.unquoted.url.http');
+  hasScope(l, 0, 'HTTP/1.1', 'constant.language.http-version.http');
+  hasScope(l, 1, 'a   b', 'string.unquoted.header-value.http');
+  hasScope(l, 2, 'title   x', 'entity.name.section.http');
+});
+
+// Each of these used to take 0.1 to 3 s (quadratic backtracking).
+test('long lines tokenize in linear time', async () => {
+  const spaces = ' '.repeat(20000);
+  const cases = {
+    'unclosed {{ in a URL': 'GET https://x/' + '{{'.repeat(10000),
+    'unclosed {{ in a header': 'GET https://x\nH: ' + '{{a'.repeat(7000),
+    'spaces in a request line': `GET https://x${spaces}y`,
+    'spaces in a URL-only line': `https://x${spaces}y`,
+    'spaces in a separator': `### a${spaces}b`,
+    'spaces in a header': `GET https://x\nH: a${spaces}b`,
+    'spaces in a file variable': `@v = a${spaces}b`,
+    'spaces in a query continuation': `GET https://x\n  ?a=b${spaces}c`,
+    'spaces in a file reference': `POST https://x\n\n< a${spaces}b`,
+    'spaces in a response handler path': `GET https://x\n> a${spaces}b`,
+  };
+
+  await tokenize('');
+
+  for (const [name, text] of Object.entries(cases)) {
+    const start = performance.now();
+    await tokenize(text);
+    const ms = performance.now() - start;
+    assert.ok(ms < 500, `${name}: ${ms.toFixed(0)} ms`);
+  }
+});
+
 test('URL-only request line', async () => {
   const l = await tokenize('https://example.com/health\nAccept: */*');
   hasScope(l, 0, 'https://example.com/health', 'string.unquoted.url.http');

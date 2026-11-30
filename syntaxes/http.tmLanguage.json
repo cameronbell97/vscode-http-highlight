@@ -19,7 +19,7 @@
   "repository": {
     "separator": {
       "name": "meta.separator.request.http",
-      "match": "^\\s*(###)\\s*(.*?)\\s*$",
+      "match": "^\\s*(###)\\s*(.*\\S)?\\s*$",
       "captures": {
         "1": { "name": "keyword.control.separator.http" },
         "2": { "name": "markup.heading.http entity.name.section.http" }
@@ -76,7 +76,7 @@
 
     "variable-definition": {
       "name": "meta.variable.definition.http",
-      "match": "^\\s*(@)([A-Za-z_][\\w.-]*)\\s*(=)\\s*(.*?)\\s*$",
+      "match": "^\\s*(@)([A-Za-z_][\\w.-]*)\\s*(=)\\s*(.*\\S)?\\s*$",
       "captures": {
         "1": { "name": "punctuation.definition.variable.http" },
         "2": { "name": "variable.other.definition.http" },
@@ -90,7 +90,7 @@
 
     "variable": {
       "name": "meta.template.expression.http",
-      "begin": "\\{\\{(?=.*?\\}\\})",
+      "begin": "\\{\\{(?=[^{}]*\\}\\})",
       "beginCaptures": {
         "0": { "name": "punctuation.definition.template-expression.begin.http" }
       },
@@ -110,7 +110,8 @@
 
     "request": {
       "name": "meta.request.http",
-      "begin": "^\\s*(?:((?i:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|CONNECT|TRACE|LOCK|UNLOCK|PROPFIND|PROPPATCH|COPY|MOVE|MKCOL|MKCALENDAR|ACL|SEARCH|REPORT|GRAPHQL|GRPC|WEBSOCKET))\\s+(\\S.*?)|((?:https?|wss?)://.*?|\\{\\{.*?))(?:\\s+(HTTP/\\d+(?:\\.\\d+)?))?\\s*$",
+      "comment": "The URL captures end in \\S so the optional HTTP version and trailing \\s* are only tried after a non-space. A lazy .*? that can stop inside a run of spaces makes long runs of spaces quadratic.",
+      "begin": "^\\s*(?:((?i:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|CONNECT|TRACE|QUERY|LOCK|UNLOCK|PROPFIND|PROPPATCH|COPY|MOVE|MKCOL|MKCALENDAR|ACL|SEARCH|REPORT|GRAPHQL|GRPC|WEBSOCKET))\\s+(\\S(?:.*?\\S)?)|((?:https?|wss?)://(?:.*?\\S)?|\\{\\{(?:.*?\\S)?))(?:\\s+(HTTP/\\d+(?:\\.\\d+)?))?\\s*$",
       "beginCaptures": {
         "1": { "name": "keyword.other.method.http" },
         "2": {
@@ -151,7 +152,7 @@
 
     "query-continuation": {
       "name": "meta.query.continuation.http",
-      "match": "^\\s+([?&])([^=&\\s{}]*)(=)?(.*?)\\s*$",
+      "match": "^\\s+([?&])([^=&\\s{}]*)(=)?(.*\\S)?\\s*$",
       "captures": {
         "1": { "name": "punctuation.separator.query.parameter.http" },
         "2": { "name": "entity.other.attribute-name.query.http" },
@@ -165,7 +166,7 @@
 
     "header": {
       "name": "meta.header.http",
-      "match": "^\\s*(\\w[\\w!#$%&'*+.^`|~-]*)\\s*(:)\\s*(.*?)\\s*$",
+      "match": "^\\s*(\\w[\\w!#$%&'*+.^`|~-]*)\\s*(:)\\s*(.*\\S)?\\s*$",
       "captures": {
         "1": { "name": "support.type.property-name.header.http" },
         "2": { "name": "punctuation.separator.key-value.http" },
@@ -249,7 +250,7 @@
 
     "file-reference": {
       "name": "meta.file-reference.http",
-      "match": "^\\s*(<)(?:(@)([\\w-]+)?)?\\s+(?!\\{%)(\\S.*?)\\s*$",
+      "match": "^\\s*(<)(?:(@)([\\w-]+)?)?\\s+(?!\\{%)(\\S(?:.*\\S)?)\\s*$",
       "captures": {
         "1": { "name": "keyword.operator.file-reference.http" },
         "2": { "name": "keyword.operator.file-reference.http" },
@@ -294,7 +295,7 @@
       "patterns": [
         {
           "name": "meta.response-handler.file.http",
-          "match": "^\\s*(>)\\s+(?!\\{%)(\\S.*?)\\s*$",
+          "match": "^\\s*(>)\\s+(?!\\{%)(\\S(?:.*\\S)?)\\s*$",
           "captures": {
             "1": { "name": "keyword.operator.script.http" },
             "2": {
@@ -305,7 +306,7 @@
         },
         {
           "name": "meta.response-redirect.http",
-          "match": "^\\s*(>>!?)\\s+(\\S.*?)\\s*$",
+          "match": "^\\s*(>>!?)\\s+(\\S(?:.*\\S)?)\\s*$",
           "captures": {
             "1": { "name": "keyword.operator.redirect.http" },
             "2": {
@@ -316,7 +317,7 @@
         },
         {
           "name": "meta.response-reference.http",
-          "match": "^\\s*(<>)\\s+(\\S.*?)\\s*$",
+          "match": "^\\s*(<>)\\s+(\\S(?:.*\\S)?)\\s*$",
           "captures": {
             "1": { "name": "keyword.operator.response-reference.http" },
             "2": { "name": "string.unquoted.file-path.http" }
