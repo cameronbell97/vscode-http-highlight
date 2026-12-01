@@ -5,6 +5,7 @@
   "version": "0.2.0",
   "publisher": "CameronBell",
   "license": "MIT",
+  "icon": "resources/logo.png",
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -73,5 +74,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/cameronbell97/vscode-http-highlight"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/cameronbell97/vscode-http-highlight/issues"
+  },
+  "homepage": "https://github.com/cameronbell97/vscode-http-highlight#readme"
 }
