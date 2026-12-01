@@ -32,7 +32,7 @@ To install it for everyday use, package it and install the `.vsix`:
 
 ```sh
 npx @vscode/vsce package
-code --install-extension vscode-http-highlight-0.1.0.vsix
+code --install-extension vscode-http-highlight-0.2.0.vsix
 ```
 
 ## Tests
