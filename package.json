@@ -2,7 +2,7 @@
   "name": "vscode-http-highlight",
   "displayName": "HTTP Syntax Highlighting",
   "description": "Syntax highlighting for .http and .rest request files",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "CameronBell",
   "license": "MIT",
   "icon": "resources/logo.png",
