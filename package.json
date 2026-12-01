@@ -1,6 +1,6 @@
 {
   "name": "vscode-http-highlight",
-  "displayName": "HTTP Syntax Highlighting",
+  "displayName": "HTTP Syntax Highlighter",
   "description": "Syntax highlighting for .http and .rest request files",
   "version": "0.2.1",
   "publisher": "CameronBell",
