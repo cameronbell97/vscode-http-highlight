@@ -1,24 +1,31 @@
-# HTTP syntax highlighting
 
-A VS Code extension that highlights `.http` and `.rest` files, the request-file format used by REST Client, JetBrains HTTP Client and Visual Studio. It only adds a grammar. It does not send requests.
+<h1>
+  <picture>
+    <img alt="logo" src="./resources/logo.png" height="128" width="128">
+  </picture>
+  <br />
+  HTTP Syntax Highlighter
+</h1>
+
+A lightweight VS Code extension that provides basic syntax highlighting for `.http` and `.rest` files, the request-file format used by REST Client, JetBrains HTTP Client and Visual Studio. It only adds a grammar entry; it does not send requests.
 
 ## What gets highlighted
 
-- Request lines. Method, URL, query parameters and `HTTP/1.1`. A bare `https://...` line also counts as a request.
-- Query strings split over several indented `?` / `&` lines.
-- Headers, until the first blank line. Header names can contain variables (`{{name}}: value`).
-- `###` separators. Any text after `###` shows as the request title.
-- `#` and `//` comments, plus directives such as `# @name login`, `# @prompt password` and `# @no-redirect`.
-- File variables (`@host = example.com`).
-- `{{variables}}` everywhere, including inside JSON and XML bodies. System variables like `{{$guid}}` and `{{$randomInt 1 10}}` get their own colour.
-- Request bodies. The first non-blank body line picks the language:
+- **Request lines**. Method, URL, query parameters and `HTTP/1.1`. A bare `https://...` line also counts as a request.
+- **Query strings** split over several indented `?` / `&` lines.
+- **Headers**, until the first blank line. Header names can contain variables (`{{name}}: value`).
+- **`###` separators**. Any text after `###` shows as the request title.
+- **`#` and `//` comments**, plus directives such as `# @name login`, `# @prompt password` and `# @no-redirect`.
+- **File variables** (`@host = example.com`).
+- **`{{variables}}`** everywhere, including inside JSON and XML bodies. System variables like `{{$guid}}` and `{{$randomInt 1 10}}` get their own colour.
+- **Request bodies**. The first non-blank body line picks the language:
   - `{` or `[` starts JSON
   - `<?xml` or `<tag` starts XML
   - `query`, `mutation`, `subscription` or `fragment` starts GraphQL (full colouring needs a GraphQL extension)
   - `--boundary` starts a multipart body
   - `key=value` starts a form-urlencoded body
-- File includes (`< ./body.json`, `<@ ./body.json`, `<@latin1 ./body.json`).
-- JetBrains response handlers (`> {% ... %}`, `> ./handler.js`), pre-request scripts (`< {% ... %}`), output redirects (`>> ./out.json`, `>>! ./out.json`) and response references (`<> ./previous.json`). Script blocks are highlighted as JavaScript.
+- **File includes** (`< ./body.json`, `<@ ./body.json`, `<@latin1 ./body.json`).
+- **JetBrains response handlers** (`> {% ... %}`, `> ./handler.js`), pre-request scripts (`< {% ... %}`), output redirects (`>> ./out.json`, `>>! ./out.json`) and response references (`<> ./previous.json`). Script blocks are highlighted as JavaScript.
 
 A body always ends at the next `###` line, even if the JSON or XML above it is broken.
 
