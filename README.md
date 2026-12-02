@@ -1,11 +1,13 @@
 
-<h1>
-  <picture>
+<!-- marketplace-exclude-start -->
+<div align="center">
+  <h1>
     <img alt="logo" src="./resources/logo.png" height="128" width="128">
-  </picture>
-  <br />
-  HTTP Syntax Highlighter
-</h1>
+    <br />
+    HTTP Syntax Highlighter
+  </h1>
+</div>
+<!-- marketplace-exclude-end -->
 
 A lightweight VS Code extension that provides basic syntax highlighting for `.http` and `.rest` files, the request-file format used by REST Client, JetBrains HTTP Client and Visual Studio. It only adds a grammar entry; it does not send requests.
 

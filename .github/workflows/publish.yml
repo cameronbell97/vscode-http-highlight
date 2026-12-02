@@ -20,4 +20,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: sed -i '/<!-- marketplace-exclude-start -->/,/<!-- marketplace-exclude-end -->/d' README.md
       - run: npx @vscode/vsce publish --oidc
